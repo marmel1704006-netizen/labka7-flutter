@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'corner_configurator_screen.dart'; // Імпортуємо новий екран
+import 'corner_configurator_screen.dart';
 
 void main() {
   runApp(const MyApp());
@@ -16,7 +16,7 @@ class MyApp extends StatelessWidget {
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.blue),
         useMaterial3: true,
       ),
-      // Встановлюємо наш конфігуратор як головний екран
+
       home: const CornerConfiguratorScreen(),
     );
   }

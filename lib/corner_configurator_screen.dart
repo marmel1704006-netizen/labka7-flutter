@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 
-// Головний віджет має бути Stateful, оскільки його стан (значення повзунків) змінюється
 class CornerConfiguratorScreen extends StatefulWidget {
   const CornerConfiguratorScreen({super.key});
 
@@ -9,27 +8,25 @@ class CornerConfiguratorScreen extends StatefulWidget {
 }
 
 class _CornerConfiguratorScreenState extends State<CornerConfiguratorScreen> {
-  // Змінні стану для 4-х кутів. Початкове значення 20.0
   double _topLeftRadius = 20.0;
   double _topRightRadius = 20.0;
   double _bottomLeftRadius = 20.0;
   double _bottomRightRadius = 20.0;
 
-  // Допоміжна функція для створення повзунка та підпису
   Widget _buildRadiusSlider(String label, double currentValue, Function(double) onChanged) {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 8.0),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // Відображення поточного значення
+
           Text('$label: ${currentValue.toStringAsFixed(1)}', style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w500)),
 
           Slider(
             value: currentValue,
             min: 0.0,
-            max: 75.0, // Макс. радіус, оскільки контейнер 150x150 (75 - половина)
-            onChanged: onChanged, // Функція, яка викликає setState
+            max: 75.0,
+            onChanged: onChanged,
           ),
         ],
       ),
@@ -41,7 +38,7 @@ class _CornerConfiguratorScreenState extends State<CornerConfiguratorScreen> {
     return Scaffold(
       appBar: AppBar(
         title: const Text('Flutter Demo Mary (Варіант 2.17)'),
-        backgroundColor: Colors.blue, // Колір відповідно до контейнера
+        backgroundColor: Colors.blue,
       ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(20.0),
@@ -50,14 +47,14 @@ class _CornerConfiguratorScreenState extends State<CornerConfiguratorScreen> {
           children: [
             const SizedBox(height: 30),
 
-            // ГОЛОВНИЙ КОНТЕЙНЕР 150x150 СИНЬОГО КОЛЬОРУ
+
             Container(
               width: 150,
               height: 150,
               decoration: BoxDecoration(
-                color: Colors.blue, // Синій колір
+                color: Colors.blue,
                 borderRadius: BorderRadius.only(
-                  // Динамічне застосування радіусів
+
                   topLeft: Radius.circular(_topLeftRadius),
                   topRight: Radius.circular(_topRightRadius),
                   bottomLeft: Radius.circular(_bottomLeftRadius),
@@ -71,30 +68,30 @@ class _CornerConfiguratorScreenState extends State<CornerConfiguratorScreen> {
 
             const SizedBox(height: 50),
 
-            // СЕКЦІЯ ПОВЗУНКІВ
+
             SizedBox(
-              width: 350, // Обмежуємо ширину для кращого вигляду на великих екранах
+              width: 350,
               child: Column(
                 children: [
-                  // 1. Верхній Лівий
+                  // верхній лівий
                   _buildRadiusSlider(
                     'Верхній Лівий', _topLeftRadius,
                         (newValue) => setState(() => _topLeftRadius = newValue),
                   ),
 
-                  // 2. Верхній Правий
+                  // верхній правий
                   _buildRadiusSlider(
                     'Верхній Правий', _topRightRadius,
                         (newValue) => setState(() => _topRightRadius = newValue),
                   ),
 
-                  // 3. Нижній Лівий
+                  // нижній лівий
                   _buildRadiusSlider(
                     'Нижній Лівий', _bottomLeftRadius,
                         (newValue) => setState(() => _bottomLeftRadius = newValue),
                   ),
 
-                  // 4. Нижній Правий
+                  // нижній правий
                   _buildRadiusSlider(
                     'Нижній Правий', _bottomRightRadius,
                         (newValue) => setState(() => _bottomRightRadius = newValue),
